@@ -92,8 +92,11 @@ README.md
   面板显示「更新到 vX」）。
 - **自动更新**：`tool_publisher.py publish --incremental --push` 增量发布（源游戏变化→重注入→
   合集版本+1→push→自动 close 对应反馈 issue）。
-- **下载源注意**：本仓库内容已超 jsDelivr 单仓 50MB 上限，`cdn.jsdelivr.net/gh/...` 通道对新文件返回 403。
-  可用的分发地址是 GitHub Pages 直链（随 main 分支推送自动重建）：
+- **下载源注意**：仓库曾超 jsDelivr 单仓 50MB 上限导致 `cdn.jsdelivr.net/gh/...` 对新文件返回 403；
+  2026-12-03 已精简（46.99MB → 43.14MB），2026-12-06 实测 API size 41262KB（约 40.3MB），jsDelivr 恢复可用：
+  `https://gcore.jsdelivr.net/gh/qyrh/teaching-assistant-tools@main/catalog.json`
+  （cdn / fastly 端点同，对当日新文件实测均 200）。注意仓库若再增长超 50MB，403 会复发。
+  GitHub Pages 直链（随 main 分支推送自动重建）仍可作备份源：
   `https://qyrh.github.io/teaching-assistant-tools/catalog.json`
-  面板「源」里粘贴该直链即可（文件按相对路径取）；或把应用 `DEFAULT_SOURCE` 改为该直链（asar 一行）。
+  面板「源」里粘贴任一直链即可（文件按相对路径取）；或把应用 `DEFAULT_SOURCE` 改为该直链（asar 一行）。
 
